@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image-reader"
+version = "0.1.0"
+description = "Upload images, extract their text with EasyOCR or Tesseract, and describe them with a vision model from Hugging Face, OpenAI, or one running on your own machine."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Krutika Ghode" }]
+dependencies = [
+    "pillow>=10.1",
+    "streamlit>=1.50",
+    "pytesseract>=0.3.10",
+    "openai>=1.40",
+    "huggingface_hub>=0.34",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+# Everything that runs on your own machine, free and without a token:
+# EasyOCR for text and a small vision model for descriptions (--provider local).
+local = ["easyocr>=1.7", "transformers>=4.46", "torch>=2.2"]
+
+[project.scripts]
+imgread = "image_reader.cli:main"
+imgread-app = "image_reader.launcher:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

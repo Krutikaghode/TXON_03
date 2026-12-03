@@ -1,0 +1,6 @@
+pillow>=10.1
+streamlit>=1.50
+pytesseract>=0.3.10
+openai>=1.40
+huggingface_hub>=0.34
+python-dotenv>=1.0
